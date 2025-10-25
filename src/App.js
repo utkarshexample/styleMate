@@ -5,6 +5,7 @@ import PhotoUpload from './components/PhotoUpload';
 import OccasionSelector from './components/OccasionSelector';
 import OutfitRecommendations from './components/OutfitRecommendations';
 import { trackEvent } from './utils/analytics';
+import { apiService } from './services/mockApi';
 
 const StyledContainer = styled(Container)(({ theme }) => ({
   minHeight: '100vh',
@@ -59,42 +60,24 @@ const App = () => {
     });
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Call the API service (HF Space or mock fallback)
+      const result = await apiService.getRecommendations(selectedOccasion.id, uploadedImage);
       
-      // Mock recommendations data
-      const mockRecommendations = [
-        {
-          id: 1,
-          title: 'Elegant Evening Look',
-          description: 'Perfect for a sophisticated wedding guest appearance',
-          image: 'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=400&h=600&fit=crop',
-          price: '$89',
-          brand: 'Zara',
-        },
-        {
-          id: 2,
-          title: 'Chic Casual Ensemble',
-          description: 'A stylish yet comfortable outfit for casual outings',
-          image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=600&fit=crop',
-          price: '$65',
-          brand: 'H&M',
-        },
-        {
-          id: 3,
-          title: 'Professional Business Attire',
-          description: 'Sharp and confident look for important meetings',
-          image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=600&fit=crop',
-          price: '$120',
-          brand: 'Banana Republic',
-        },
-      ];
-
-      setRecommendations(mockRecommendations);
-      trackEvent('recommendations_received', { count: mockRecommendations.length });
+      if (result.success) {
+        setRecommendations(result.data);
+        trackEvent('recommendations_received', { 
+          count: result.data.length,
+          source: result.source || 'unknown'
+        });
+      } else {
+        throw new Error('Failed to get recommendations');
+      }
     } catch (error) {
       console.error('Error fetching recommendations:', error);
       trackEvent('recommendations_error', { error: error.message });
+      
+      // Show error message to user
+      setRecommendations([]);
     } finally {
       setIsLoading(false);
     }

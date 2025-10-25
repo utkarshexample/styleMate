@@ -1,5 +1,7 @@
-// Mock API service for AI recommendations
-// In a real implementation, this would connect to your AI recommendation API
+// API service for AI recommendations
+// Integrates with Hugging Face Space API
+
+const HF_SPACE_URL = 'https://utkarshexample-stylemate.hf.space'; // Update with your actual HF Space URL
 
 const MOCK_RECOMMENDATIONS = {
   wedding: [
@@ -181,23 +183,58 @@ const MOCK_RECOMMENDATIONS = {
 // Simulate API delay
 const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-// Mock API service
-export const mockApiService = {
-  // Get outfit recommendations based on occasion
+// API service for Hugging Face Space integration
+export const apiService = {
+  // Get outfit recommendations from Hugging Face Space
   async getRecommendations(occasion, imageData = null) {
-    // Simulate API processing time
+    try {
+      // If we have image data, send it to HF Space
+      if (imageData) {
+        const formData = new FormData();
+        formData.append('image', imageData);
+        formData.append('occasion', occasion);
+        
+        const response = await fetch(`${HF_SPACE_URL}/api/predict`, {
+          method: 'POST',
+          body: formData,
+        });
+        
+        if (response.ok) {
+          const result = await response.json();
+          return {
+            success: true,
+            data: result.recommendations || [],
+            occasion: result.occasion,
+            analysis: result.analysis,
+            source: 'hf-space'
+          };
+        }
+      }
+      
+      // Fallback to mock data if HF Space is not available
+      console.warn('HF Space not available, using mock data');
+      return await this.getMockRecommendations(occasion);
+      
+    } catch (error) {
+      console.error('Error calling HF Space API:', error);
+      // Fallback to mock data
+      return await this.getMockRecommendations(occasion);
+    }
+  },
+
+  // Mock recommendations fallback
+  async getMockRecommendations(occasion) {
     await delay(1500 + Math.random() * 1000);
     
     const recommendations = MOCK_RECOMMENDATIONS[occasion] || MOCK_RECOMMENDATIONS.casual;
-    
-    // Add some randomization to make it feel more dynamic
     const shuffled = [...recommendations].sort(() => Math.random() - 0.5);
     
     return {
       success: true,
-      data: shuffled.slice(0, 3), // Return 3 recommendations
+      data: shuffled.slice(0, 3),
       occasion,
       processingTime: Math.random() * 2000 + 1000,
+      source: 'mock'
     };
   },
 
@@ -243,4 +280,7 @@ export const mockApiService = {
   },
 };
 
-export default mockApiService;
+// Keep the old export for backward compatibility
+export const mockApiService = apiService;
+
+export default apiService;
