@@ -1,7 +1,8 @@
 // API service for AI recommendations
-// Integrates with Hugging Face Space API
+// Integrates with Hugging Face Space AI Model
 
-const HF_SPACE_URL = 'https://utkarshexample-stylemate.hf.space'; // Update with your actual HF Space URL
+// Update this URL with your actual Hugging Face Space URL
+const AI_MODEL_URL = 'https://utkarshexample-stylemate-ai.hf.space';
 
 const MOCK_RECOMMENDATIONS = {
   wedding: [
@@ -185,38 +186,46 @@ const delay = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
 // API service for Hugging Face Space integration
 export const apiService = {
-  // Get outfit recommendations from Hugging Face Space
+  // Get outfit recommendations from Hugging Face Space AI Model
   async getRecommendations(occasion, imageData = null) {
     try {
-      // If we have image data, send it to HF Space
+      // If we have image data, send it to the AI model
       if (imageData) {
         const formData = new FormData();
         formData.append('image', imageData);
         formData.append('occasion', occasion);
         
-        const response = await fetch(`${HF_SPACE_URL}/api/predict`, {
+        console.log(`🤖 Calling AI model at: ${AI_MODEL_URL}/api/predict`);
+        
+        const response = await fetch(`${AI_MODEL_URL}/api/predict`, {
           method: 'POST',
           body: formData,
         });
         
         if (response.ok) {
           const result = await response.json();
+          console.log('✅ AI model response:', result);
+          
           return {
             success: true,
             data: result.recommendations || [],
             occasion: result.occasion,
             analysis: result.analysis,
-            source: 'hf-space'
+            ai_confidence: result.ai_confidence,
+            processing_time: result.processing_time,
+            source: 'ai-model'
           };
+        } else {
+          console.warn('❌ AI model response not OK:', response.status);
         }
       }
       
-      // Fallback to mock data if HF Space is not available
-      console.warn('HF Space not available, using mock data');
+      // Fallback to mock data if AI model is not available
+      console.warn('🤖 AI model not available, using mock data');
       return await this.getMockRecommendations(occasion);
       
     } catch (error) {
-      console.error('Error calling HF Space API:', error);
+      console.error('❌ Error calling AI model:', error);
       // Fallback to mock data
       return await this.getMockRecommendations(occasion);
     }

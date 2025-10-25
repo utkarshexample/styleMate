@@ -1,192 +1,109 @@
-# StyleMate - AI Fashion Recommendations
+# 🎨 StyleMate - AI Fashion Recommendation Platform
 
-StyleMate is a React application that provides AI-powered fashion recommendations based on user photos and occasion selection. Users can upload their photos, select an occasion, and receive personalized outfit suggestions.
+A complete AI-powered fashion recommendation platform with separate frontend and AI model components.
 
-## Features
+## 🏗️ Project Structure
 
-- 📸 **Photo Upload**: Drag & drop or click to upload photos
-- 🎯 **Occasion Selection**: Choose from various occasions (Wedding, Casual, Business, etc.)
-- 🤖 **AI Recommendations**: Get personalized outfit suggestions
-- 👍 **Feedback System**: Like/dislike outfits to improve recommendations
-- 📊 **Analytics**: Track user interactions and behavior
-- 🎨 **Modern UI**: Beautiful, responsive design with Material-UI
-
-## Tech Stack
-
-- **React 18** - Frontend framework
-- **Material-UI (MUI)** - UI component library
-- **React Dropzone** - File upload functionality
-- **Vanilla JavaScript** - Core functionality
-- **CSS-in-JS** - Styled components with MUI
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (version 14 or higher)
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
-```bash
-git clone <repository-url>
-cd stylemate
+```
+styleMate/
+├── frontend/              # React Frontend (GitHub Pages)
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── README.md
+├── ai-model/              # AI Model (Hugging Face Space)
+│   ├── app.py
+│   ├── requirements.txt
+│   └── README.md
+└── docs/                  # Documentation
+    ├── FRONTEND_DEPLOYMENT.md
+    ├── AI_MODEL_DEPLOYMENT.md
+    └── INTEGRATION_GUIDE.md
 ```
 
-2. Install dependencies:
+## 🚀 Quick Start
+
+### **Frontend (React App)**
 ```bash
+cd frontend/
 npm install
-```
-
-3. Start the development server:
-```bash
 npm start
 ```
 
-4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-### Building for Production
-
+### **AI Model (Hugging Face Space)**
 ```bash
-npm run build
+cd ai-model/
+# Deploy to Hugging Face Space
 ```
 
-This builds the app for production to the `build` folder.
+## 🔗 Integration
 
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── PhotoUpload.js          # Photo upload component
-│   ├── OccasionSelector.js     # Occasion selection component
-│   └── OutfitRecommendations.js # Outfit cards and feedback
-├── services/
-│   └── mockApi.js              # Mock API service
-├── utils/
-│   └── analytics.js            # Analytics tracking
-├── App.js                      # Main application component
-└── index.js                    # Application entry point
-```
-
-## Features Overview
-
-### 1. Photo Upload
-- Drag and drop interface
-- Support for multiple image formats (JPEG, PNG, GIF, WebP)
-- File size validation (max 10MB)
-- Image preview functionality
-
-### 2. Occasion Selection
-- Six predefined occasions:
-  - 💒 Wedding
-  - 👕 Casual Outing
-  - 💼 Business Meeting
-  - 🌹 Date Night
-  - 🎉 Party
-  - 💪 Gym/Workout
-
-### 3. AI Recommendations
-- Mock AI service that returns outfit suggestions
-- Personalized based on occasion
-- Includes outfit details (title, description, price, brand)
-- High-quality stock images
-
-### 4. Feedback System
-- Like/Dislike buttons for each outfit
-- Feedback tracking for analytics
-- Option to get more recommendations
-
-### 5. Analytics Integration
-- Event tracking for user interactions
-- Support for Google Analytics, Hotjar
-- Custom analytics endpoint
-- Development logging
-
-## Customization
-
-### Adding New Occasions
-
-Edit the `OCCASIONS` array in `src/App.js`:
+The frontend calls the AI model via HTTP API:
 
 ```javascript
-const OCCASIONS = [
-  { id: 'new-occasion', label: 'New Occasion', icon: '🎯' },
-  // ... existing occasions
-];
-```
-
-### Adding Analytics Services
-
-Update `src/utils/analytics.js` to integrate with your preferred analytics service:
-
-```javascript
-// Example: Google Analytics 4
-if (typeof gtag !== 'undefined') {
-  gtag('event', event.name, event.properties);
-}
-```
-
-### Styling Customization
-
-The app uses Material-UI theming. Customize the theme in `src/index.js`:
-
-```javascript
-const theme = createTheme({
-  palette: {
-    primary: { main: '#6366f1' },
-    // ... other theme options
-  },
+// Frontend calls AI model
+const response = await fetch('https://your-hf-space.hf.space/api/predict', {
+  method: 'POST',
+  body: formData
 });
 ```
 
-## API Integration
+## 📚 Documentation
 
-The app currently uses a mock API service. To integrate with a real AI recommendation API:
+- **Frontend Deployment**: [docs/FRONTEND_DEPLOYMENT.md](docs/FRONTEND_DEPLOYMENT.md)
+- **AI Model Deployment**: [docs/AI_MODEL_DEPLOYMENT.md](docs/AI_MODEL_DEPLOYMENT.md)
+- **Integration Guide**: [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md)
 
-1. Replace `src/services/mockApi.js` with your actual API service
-2. Update the API endpoints and request/response formats
-3. Handle authentication if required
-4. Add error handling and loading states
+## 🎯 Features
 
-## Analytics Events
+- **🤖 Real AI Analysis**: Computer vision and machine learning
+- **📱 Responsive Design**: Works on all devices
+- **🔗 API Integration**: Clean separation of concerns
+- **📊 Analytics**: User interaction tracking
+- **🎨 Modern UI**: Beautiful Material-UI design
 
-The app tracks the following events:
+## 🛠️ Development
 
-- `photo_uploaded` - When a user uploads a photo
-- `occasion_selected` - When an occasion is selected
-- `recommendations_requested` - When AI recommendations are requested
-- `recommendations_received` - When recommendations are received
-- `outfit_feedback` - When user likes/dislikes an outfit
-- `try_again_clicked` - When user starts over
+### **Frontend Development**
+```bash
+cd frontend/
+npm start          # Development server
+npm run build      # Production build
+npm run deploy     # Deploy to GitHub Pages
+```
 
-## Browser Support
+### **AI Model Development**
+```bash
+cd ai-model/
+python app.py      # Local development
+# Deploy to Hugging Face Space
+```
 
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
+## 📦 Deployment
 
-## Contributing
+### **Frontend → GitHub Pages**
+- Repository: `https://github.com/utkarshexample/stylemate-frontend`
+- Live URL: `https://utkarshexample.github.io/stylemate-frontend`
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
+### **AI Model → Hugging Face Space**
+- Space: `https://huggingface.co/spaces/utkarshexample/stylemate-ai`
+- API URL: `https://utkarshexample-stylemate-ai.hf.space`
 
-## License
+## 🔧 Configuration
 
-This project is licensed under the MIT License.
+Update the AI model URL in `frontend/src/services/api.js`:
 
-## Future Enhancements
+```javascript
+const AI_MODEL_URL = 'https://utkarshexample-stylemate-ai.hf.space';
+```
 
-- [ ] Real AI integration
-- [ ] User accounts and preferences
-- [ ] Shopping cart functionality
-- [ ] Social sharing
-- [ ] Mobile app version
-- [ ] Advanced filtering options
-- [ ] Size recommendations
-- [ ] Color palette analysis
+## 📞 Support
+
+For issues or questions:
+- **Frontend Issues**: GitHub repository issues
+- **AI Model Issues**: Hugging Face Space discussions
+- **Integration Issues**: Check API connectivity
+
+---
+
+**Built with ❤️ for the future of fashion AI**
